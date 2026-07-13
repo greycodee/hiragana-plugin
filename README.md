@@ -1,4 +1,12 @@
-# Yomigana for note.com
+<p align="center">
+  <img src="assets/logo.svg" width="160" alt="Yomigana logo">
+</p>
+
+<h1 align="center">Yomigana for note.com</h1>
+
+<p align="center">
+  <img src="assets/logo-horizontal.svg" width="480" alt="Yomigana — ひらがな・カタカナ・ローマ字">
+</p>
 
 一个 Chrome 浏览器插件(Manifest V3),为 [note.com](https://note.com) 上的日语文章自动标注读音,支持三种注音方式(三选一):
 
@@ -37,7 +45,8 @@
 ├── popup/                 # 设置弹窗(HTML/CSS/JS)
 ├── lib/kuromoji.js        # kuromoji 浏览器构建(打了一行补丁,见下)
 ├── dict/                  # IPADIC 词典(12 个 .dat.gz)
-├── icons/
+├── assets/                # logo(纯矢量 SVG,字形已转路径,不依赖字体)
+├── icons/                 # 扩展图标(由 logo 渲染生成)
 └── test/pipeline.test.js  # Node 端核心管线测试
 ```
 
@@ -59,6 +68,14 @@
 npm install kuromoji --no-save --prefix /tmp/kuromoji-test
 node test/pipeline.test.js /tmp/kuromoji-test/node_modules/kuromoji
 ```
+
+## Logo
+
+logo 的设计概念即产品机制本身:明朝体的墨色「読」字之上,浮着若竹绿圆体注音「よみ」,
+底下一笔薄荷色荧光划呼应插件的悬停高亮。字形取自 OFL 开源字体
+[Shippori Mincho](https://fonts.google.com/specimen/Shippori+Mincho)(主字)与
+[Zen Maru Gothic](https://fonts.google.com/specimen/Zen+Maru+Gothic)(注音),
+已全部转为矢量路径,SVG 在任何环境渲染一致。
 
 ## 已知限制(v1)
 
