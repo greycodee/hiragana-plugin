@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Yomigana for note.com",
+  "description": "为 note.com 等日语网站自动标注平假名 / 片假名 / 罗马音注音",
+  "version": "1.0.0",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "activeTab"],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Yomigana 注音设置"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://note.com/*", "https://*.note.com/*"],
+      "js": ["lib/kuromoji.js", "content/kana.js", "content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["dict/*.dat.gz"],
+      "matches": ["https://note.com/*", "https://*.note.com/*"]
+    }
+  ]
+}

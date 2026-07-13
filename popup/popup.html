@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Yomigana 注音设置</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Yomigana <span class="sub">for note.com</span></h1>
+    <label class="switch" title="开启 / 关闭注音">
+      <input type="checkbox" id="enabled">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <main>
+    <p class="section-label">注音方式</p>
+    <div class="modes" id="modes">
+      <label class="mode">
+        <input type="radio" name="mode" value="hiragana">
+        <span class="card">
+          <span class="sample">漢<ruby>字<rt>じ</rt></ruby></span>
+          <span class="name">平假名</span>
+          <span class="desc">ひらがな</span>
+        </span>
+      </label>
+      <label class="mode">
+        <input type="radio" name="mode" value="katakana">
+        <span class="card">
+          <span class="sample">漢<ruby>字<rt>ジ</rt></ruby></span>
+          <span class="name">片假名</span>
+          <span class="desc">カタカナ</span>
+        </span>
+      </label>
+      <label class="mode">
+        <input type="radio" name="mode" value="romaji">
+        <span class="card">
+          <span class="sample">漢<ruby>字<rt>ji</rt></ruby></span>
+          <span class="name">罗马音</span>
+          <span class="desc">rōmaji</span>
+        </span>
+      </label>
+    </div>
+
+    <p class="status" id="status">&nbsp;</p>
+  </main>
+
+  <footer>
+    首次注音需加载词典(约 2–4 秒)· 仅支持 note.com
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

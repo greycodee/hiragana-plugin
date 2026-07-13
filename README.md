@@ -1,0 +1,68 @@
+# Yomigana for note.com
+
+一个 Chrome 浏览器插件(Manifest V3),为 [note.com](https://note.com) 上的日语文章自动标注读音,支持三种注音方式(三选一):
+
+| 模式 | 效果 | 说明 |
+|------|------|------|
+| 平假名 | 漢字<sup>かんじ</sup> | 只给含汉字的词注音,送り仮名自动对齐(如 食<sup>た</sup>べる) |
+| 片假名 | 漢字<sup>カンジ</sup> | 同上,读音以片假名显示 |
+| 罗马音 | 漢字<sup>kanji</sup> | 汉字和假名词都注音,基于发音(は→wa、を→o、長音→重复元音) |
+
+分词与读音来自 [kuromoji.js](https://github.com/takuyaa/kuromoji.js)(IPADIC 词典,约 18MB,已打包在插件内),**完全离线运行,不发送任何数据到外部服务器**。
+
+## 安装(开发者模式加载)
+
+1. 打开 Chrome,访问 `chrome://extensions`
+2. 打开右上角「开发者模式」开关
+3. 点击「加载已解压的扩展程序」,选择本项目根目录(包含 `manifest.json` 的目录)
+4. 访问任意 note.com 文章页,等待 2–4 秒(首次加载词典),正文即出现注音
+
+## 使用
+
+- 点击工具栏图标打开设置弹窗:
+  - 右上角开关:开启 / 关闭注音(即时生效,无需刷新)
+  - 三张卡片:切换 平假名 / 片假名 / 罗马音
+- 设置通过 `chrome.storage.sync` 保存并跨设备同步
+- 鼠标悬停在注音词上会有淡绿色高亮,方便对照
+- 复制正文时不会带上注音文本(`rt` 设置了 `user-select: none`)
+
+## 项目结构
+
+```
+├── manifest.json          # MV3 清单
+├── content/
+│   ├── content.js         # 主逻辑:分词、DOM 遍历、<ruby> 注入、SPA 动态内容监听
+│   ├── kana.js            # 假名/罗马音转换、送り仮名读音对齐(纯函数,可单测)
+│   └── content.css        # 注音样式
+├── popup/                 # 设置弹窗(HTML/CSS/JS)
+├── lib/kuromoji.js        # kuromoji 浏览器构建(打了一行补丁,见下)
+├── dict/                  # IPADIC 词典(12 个 .dat.gz)
+├── icons/
+└── test/pipeline.test.js  # Node 端核心管线测试
+```
+
+## 实现要点
+
+- **kuromoji 补丁**:官方浏览器构建用 browserify 的 `path.join` 拼接词典 URL,会把
+  `chrome-extension://` 折叠成 `chrome-extension:/` 导致加载失败。`lib/kuromoji.js`
+  的 `BrowserDictionaryLoader.loadArrayBuffer` 中加了一行还原双斜杠的补丁(搜 `PATCH`)。
+- **动态内容**:note.com 是 SPA,用 `MutationObserver` + `requestIdleCallback`
+  分块处理新增节点,避免长文章卡顿;自身 DOM 修改期间暂停 observer 防止死循环。
+- **安全跳过**:不处理 `contenteditable`(note.com 编辑器)、`code/pre`、表单控件、
+  已有的 `ruby` 等区域。
+- **还原机制**:关闭开关或切换模式时,把所有注入的 `ruby.jfr-ruby` 还原为纯文本并
+  `normalize()`,不留痕迹。
+
+## 运行测试
+
+```bash
+npm install kuromoji --no-save --prefix /tmp/kuromoji-test
+node test/pipeline.test.js /tmp/kuromoji-test/node_modules/kuromoji
+```
+
+## 已知限制(v1)
+
+- 分词基于 IPADIC,复合词偶有误读(如「振り仮名」被切为「振り/仮名(かめい)」)
+- 跨 token 的促音在罗马音模式下会丢失双写(「撮った」→ to ta 而非 totta)
+- 仅匹配 note.com;要支持其他网站,在 `manifest.json` 的 `content_scripts.matches`
+  和 `web_accessible_resources.matches` 中添加对应域名即可

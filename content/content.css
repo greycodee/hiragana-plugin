@@ -1,0 +1,27 @@
+/* Yomigana for note.com — 注音样式 */
+
+ruby.jfr-ruby {
+  ruby-position: over;
+}
+
+ruby.jfr-ruby > rt {
+  font-size: 0.5em;
+  line-height: 1;
+  opacity: 0.75;
+  user-select: none;      /* 复制正文时不带注音 */
+  font-weight: normal;
+  text-align: center;
+  letter-spacing: 0;
+}
+
+/* 罗马音较长,再小一号并用无衬线数字友好字体 */
+ruby.jfr-ruby--romaji > rt {
+  font-size: 0.45em;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+/* 悬停高亮当前词,方便对照 */
+ruby.jfr-ruby:hover {
+  background: rgba(65, 195, 149, 0.16); /* note.com 品牌绿的淡色 */
+  border-radius: 2px;
+}
