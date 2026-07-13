@@ -83,3 +83,11 @@ logo 的设计概念即产品机制本身:明朝体的墨色「読」字之上,�
 - 跨 token 的促音在罗马音模式下会丢失双写(「撮った」→ to ta 而非 totta)
 - 仅匹配 note.com;要支持其他网站,在 `manifest.json` 的 `content_scripts.matches`
   和 `web_accessible_resources.matches` 中添加对应域名即可
+
+## 隐私
+
+插件完全离线运行,不收集、不传输任何用户数据,详见
+[隐私政策 / Privacy Policy](PRIVACY_POLICY.md)。
+
+Chrome Web Store 上架所需的表单文案(单一用途说明、权限用途、数据声明、打包命令等)
+见 [docs/STORE_LISTING.md](docs/STORE_LISTING.md)。
