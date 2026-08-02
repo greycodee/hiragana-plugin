@@ -1,8 +1,8 @@
 # Privacy Policy / 隐私政策 / プライバシーポリシー
 
-**Yomigana for note.com** (Chrome Extension)
+**Yomigana 日语注音** (Chrome Extension)
 
-Last updated / 最后更新 / 最終更新日: 2026-07-13
+Last updated / 最后更新 / 最終更新日: 2026-08-02
 
 ---
 
@@ -10,11 +10,11 @@ Last updated / 最后更新 / 最終更新日: 2026-07-13
 
 ### Summary
 
-**Yomigana for note.com does not collect, transmit, sell, or share any user data. All processing happens entirely on your device.**
+**Yomigana does not collect, transmit, sell, or share any user data. All processing happens entirely on your device.**
 
 ### What the extension does
 
-The extension adds pronunciation annotations (hiragana / katakana / romaji ruby text) to Japanese text on note.com pages. Text segmentation and readings are produced by the bundled [kuromoji.js](https://github.com/takuyaa/kuromoji.js) morphological analyzer with its IPADIC dictionary, both of which are packaged inside the extension. The extension works fully offline and makes **no network requests** of its own.
+The extension adds pronunciation annotations (hiragana / katakana / romaji ruby text) to Japanese text on supported sites (`note.com`, and the Japanese section of `railtyping.com`). Text segmentation and readings are produced by the bundled [kuromoji.js](https://github.com/takuyaa/kuromoji.js) morphological analyzer with its IPADIC dictionary, both of which are packaged inside the extension. The extension works fully offline and makes **no network requests** of its own.
 
 ### Data we collect
 
@@ -24,7 +24,7 @@ The extension adds pronunciation annotations (hiragana / katakana / romaji ruby 
 - Collect personal information (name, email, address, identifiers, etc.)
 - Use analytics, telemetry, crash reporting, or advertising services
 - Load remote code or fetch resources from any server
-- Read or modify pages on any site other than `note.com`
+- Read or modify pages on any site other than the supported sites listed above
 
 ### Data stored locally
 
@@ -42,8 +42,8 @@ These settings are stored via Chrome's built-in `chrome.storage.sync` API. If yo
 | Permission | Why it is needed |
 |------------|------------------|
 | `storage` | Save the on/off state and the selected annotation mode |
-| `activeTab` | Let the popup detect whether the current tab is a note.com page, so it can show the correct status |
-| Host access to `note.com` | Inject the content script that adds ruby annotations to article text |
+| `activeTab` | Let the popup detect whether the current tab is a supported page, so it can show the correct status |
+| Host access to `note.com` and `railtyping.com/ja` | Inject the content script that adds ruby annotations to Japanese text |
 
 ### Changes to this policy
 
@@ -60,11 +60,11 @@ For questions about this policy, please open an issue at
 
 ### 概要
 
-**Yomigana for note.com 不收集、不传输、不出售、不共享任何用户数据。所有处理均在你的设备本地完成。**
+**Yomigana 日语注音 不收集、不传输、不出售、不共享任何用户数据。所有处理均在你的设备本地完成。**
 
 ### 插件做什么
 
-本插件为 note.com 页面上的日语文本添加注音（平假名 / 片假名 / 罗马音 ruby 标注）。分词与读音由打包在插件内的 [kuromoji.js](https://github.com/takuyaa/kuromoji.js) 形态素分析器及其 IPADIC 词典生成，**完全离线运行，插件本身不发起任何网络请求**。
+本插件为受支持网站（`note.com`，以及 `railtyping.com` 的日语版 `/ja` 路径下页面）上的日语文本添加注音（平假名 / 片假名 / 罗马音 ruby 标注）。分词与读音由打包在插件内的 [kuromoji.js](https://github.com/takuyaa/kuromoji.js) 形态素分析器及其 IPADIC 词典生成，**完全离线运行，插件本身不发起任何网络请求**。
 
 ### 我们收集哪些数据
 
@@ -74,7 +74,7 @@ For questions about this policy, please open an issue at
 - 收集个人信息（姓名、邮箱、地址、标识符等）
 - 使用统计分析、遥测、崩溃上报或广告服务
 - 加载远程代码或从任何服务器拉取资源
-- 读取或修改 `note.com` 以外任何网站的页面
+- 读取或修改上述受支持网站以外任何网站的页面
 
 ### 本地存储的数据
 
@@ -92,8 +92,8 @@ For questions about this policy, please open an issue at
 | 权限 | 用途 |
 |------|------|
 | `storage` | 保存注音开关状态和所选注音模式 |
-| `activeTab` | 让弹窗判断当前标签页是否为 note.com 页面，以显示正确状态 |
-| `note.com` 主机访问 | 注入内容脚本，为文章正文添加 ruby 注音 |
+| `activeTab` | 让弹窗判断当前标签页是否为受支持的页面，以显示正确状态 |
+| `note.com`、`railtyping.com/ja` 主机访问 | 注入内容脚本，为日语文本添加 ruby 注音 |
 
 ### 政策变更
 
@@ -109,13 +109,13 @@ For questions about this policy, please open an issue at
 
 ### 概要
 
-**Yomigana for note.com は、ユーザーデータを一切収集・送信・販売・共有しません。すべての処理はお使いのデバイス内で完結します。**
+**Yomigana 日语注音 は、ユーザーデータを一切収集・送信・販売・共有しません。すべての処理はお使いのデバイス内で完結します。**
 
 - ページ内容・閲覧履歴・URL を収集しません
 - 個人情報を収集しません
 - 解析・広告・テレメトリーを使用しません
 - リモートコードの読み込みや外部サーバーへの通信を行いません
-- `note.com` 以外のサイトにはアクセスしません
+- 対応サイト（`note.com`、および `railtyping.com` の日本語版 `/ja` 配下）以外にはアクセスしません
 
 保存されるのは設定（注音のオン/オフ、表示モード）のみで、Chrome の `chrome.storage.sync` に保存されます。拡張機能をアンインストールすると削除されます。
 

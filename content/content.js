@@ -1,5 +1,5 @@
 /**
- * content.js — Yomigana for note.com 主内容脚本
+ * content.js — Yomigana 主内容脚本
  *
  * 流程:
  *  1. 读取设置 (chrome.storage.sync),默认开启 + 平假名模式
@@ -24,6 +24,18 @@
     RUBY: 1, RT: 1, RP: 1,
     SVG: 1, MATH: 1, CANVAS: 1, VIDEO: 1, AUDIO: 1
   };
+
+  // 站点特定的免注音区域:这些区域本身就带假名/罗马音,再注音会重复且撑破布局
+  var SITE_SKIP_SELECTORS = {
+    // railtyping.com 游戏中的车站站牌:已含 かな + 漢字 + ローマ字 + 待输入串
+    "railtyping.com": ["section.board"]
+  };
+
+  var siteSkipSelector = (function () {
+    var host = location.hostname.replace(/^www\./, "");
+    var list = SITE_SKIP_SELECTORS[host];
+    return list ? list.join(",") : null;
+  })();
 
   var settings = Object.assign({}, DEFAULT_SETTINGS);
   var tokenizer = null;
@@ -152,6 +164,7 @@
       // SVG/MathML 元素的 tagName 是小写,统一转大写比较
       if (SKIP_TAGS[e.tagName.toUpperCase()]) return true;
       if (e.isContentEditable) return true;
+      if (siteSkipSelector && e.matches && e.matches(siteSkipSelector)) return true;
     }
     return false;
   }

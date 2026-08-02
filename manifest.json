@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Yomigana for note.com",
-  "description": "为 note.com 等日语网站自动标注平假名 / 片假名 / 罗马音注音",
-  "version": "1.0.0",
+  "name": "Yomigana 日语注音",
+  "description": "为 note.com、railtyping.com 等日语网站自动标注平假名 / 片假名 / 罗马音注音",
+  "version": "1.1.0",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -16,7 +16,12 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://note.com/*", "https://*.note.com/*"],
+      "matches": [
+        "https://note.com/*",
+        "https://*.note.com/*",
+        "https://railtyping.com/ja",
+        "https://railtyping.com/ja/*"
+      ],
       "js": ["lib/kuromoji.js", "content/kana.js", "content/content.js"],
       "css": ["content/content.css"],
       "run_at": "document_idle"
@@ -25,7 +30,11 @@
   "web_accessible_resources": [
     {
       "resources": ["dict/*.dat.gz"],
-      "matches": ["https://note.com/*", "https://*.note.com/*"]
+      "matches": [
+        "https://note.com/*",
+        "https://*.note.com/*",
+        "https://railtyping.com/*"
+      ]
     }
   ]
 }

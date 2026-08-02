@@ -7,6 +7,16 @@
 
   var DEFAULT_SETTINGS = { enabled: true, mode: "hiragana" };
 
+  // 与 manifest.json 的 content_scripts.matches 保持一致
+  var SUPPORTED_URL = [
+    /^https:\/\/([^/]+\.)?note\.com\//,
+    /^https:\/\/railtyping\.com\/ja(\/|$|\?|#)/
+  ];
+
+  function isSupported(url) {
+    return SUPPORTED_URL.some(function (re) { return re.test(url); });
+  }
+
   var enabledEl = document.getElementById("enabled");
   var statusEl = document.getElementById("status");
   var modeInputs = document.querySelectorAll('input[name="mode"]');
@@ -43,8 +53,8 @@
   function refreshStatus() {
     chrome.tabs.query({ active: true, currentWindow: true }, function (tabs) {
       var tab = tabs[0];
-      if (!tab || !tab.url || !/^https:\/\/([^/]+\.)?note\.com\//.test(tab.url)) {
-        statusEl.textContent = "当前页面不是 note.com";
+      if (!tab || !tab.url || !isSupported(tab.url)) {
+        statusEl.textContent = "当前页面不在支持的网站";
         statusEl.classList.add("off");
         return;
       }
